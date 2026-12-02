@@ -18,10 +18,10 @@ With `wget`:
 wget -qO- https://github.com/driftbottle61/sbx/raw/refs/heads/main/install.sh | sudo bash
 ```
 
-Install the fixed `v1.2.50` release as `root`:
+Install the fixed `v1.2.51` release as `root`:
 
 ```bash
-curl -fsSL https://github.com/driftbottle61/sbx/releases/download/v1.2.50/install-oneclick.sh | bash
+curl -fsSL https://github.com/driftbottle61/sbx/releases/download/v1.2.51/install-oneclick.sh | bash
 ```
 
 Then start the manager:
@@ -38,7 +38,9 @@ preserved during an upgrade.
 SBX automatically checks `http://127.0.0.1:8080` when it starts. If the local
 proxy is available, dependency, GitHub API, configuration, and Sing-box release
 downloads use it automatically. If it is unavailable, SBX uses the direct
-connection with bounded timeouts and retries.
+connection with bounded timeouts and retries. Release downloads use resumable
+curl transfers, abort stalled connections, and fall back from the proxy to the
+`gh-proxy` mirror and then GitHub direct.
 
 Set a different proxy for one run:
 
@@ -82,7 +84,7 @@ LAN_IPV4_EXTRA="192.168.88.0/24 192.168.50.0/24"
 
 ```bash
 curl -fsSL https://github.com/driftbottle61/sbx/raw/refs/heads/main/install.sh \
-  | sudo bash -s -- --ref v1.2.50
+  | sudo bash -s -- --ref v1.2.51
 ```
 
 ```bash

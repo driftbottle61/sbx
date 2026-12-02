@@ -80,12 +80,36 @@ download_release() {
     }
     sbx_archive="$sbx_download_dir/sing-box.tar.gz"
 
-    if ! sbx_wget -O "$sbx_archive" "$URL"; then
-        rm -rf "$sbx_download_dir"
-        sbx_download_dir=""
-        sbx_archive=""
-        error "下载失败"
-        return 1
+    _sbx_try_release_download() {
+        local url="$1"
+        local use_proxy="$2"
+
+        rm -f "$sbx_archive"
+        if [ "$use_proxy" = "1" ]; then
+            sbx_curl_download "$sbx_archive" "$url" || return 1
+        else
+            (
+                unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
+                export SBX_DOWNLOAD_PROXY_READY=1
+                sbx_curl_download "$sbx_archive" "$url"
+            ) || return 1
+        fi
+
+        tar -tzf "$sbx_archive" >/dev/null 2>&1
+    }
+
+    if ! _sbx_try_release_download "$URL" 1; then
+        warn "代理下载失败，尝试 gh-proxy 镜像..."
+        if ! _sbx_try_release_download "https://gh-proxy.com/$URL" 0; then
+            warn "镜像下载失败，尝试 GitHub 直连..."
+            if ! _sbx_try_release_download "$URL" 0; then
+                rm -rf "$sbx_download_dir"
+                sbx_download_dir=""
+                sbx_archive=""
+                error "下载失败或压缩包校验失败"
+                return 1
+            fi
+        fi
     fi
 
     return 0

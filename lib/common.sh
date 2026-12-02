@@ -66,6 +66,17 @@ sbx_wget() {
     wget --timeout=15 --read-timeout=30 --tries=2 "$@"
 }
 
+sbx_curl_download() {
+    setup_download_proxy
+    curl --fail --location --http1.1 \
+        --retry 6 --retry-delay 2 --retry-all-errors \
+        --retry-max-time "${SBX_DOWNLOAD_RETRY_MAX_TIME:-600}" \
+        --connect-timeout 15 --max-time "${SBX_DOWNLOAD_TIMEOUT:-900}" \
+        --speed-limit "${SBX_DOWNLOAD_MIN_SPEED:-10240}" \
+        --speed-time "${SBX_DOWNLOAD_STALL_TIME:-30}" \
+        --continue-at - --output "$1" "$2"
+}
+
 pause() {
     echo
     read -p "按回车继续..."

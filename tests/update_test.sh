@@ -9,9 +9,9 @@ source "$project_dir/lib/common.sh"
 source "$project_dir/lib/install.sh"
 
 sbx_curl() {
-    printf '[{"name":"v1.2.50"},{"name":"v1.2.51-alpha.1"},{"name":"v1.2.49"}]'
+    printf '[{"name":"v1.2.51"},{"name":"v1.2.52-alpha.1"},{"name":"v1.2.50"}]'
 }
-test "$(get_latest_sbx_version)" = "v1.2.50"
+test "$(get_latest_sbx_version)" = "v1.2.51"
 
 SBX_VERSION="1.2.49"
 DASH_SBX_LATEST=""
